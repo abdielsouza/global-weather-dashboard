@@ -3,7 +3,11 @@ from scripts.loader import load_weather_dataset_from_kaggle
 
 class DataProcessor:
     def __init__(self):
-        load_weather_dataset_from_kaggle()
+        try:
+            load_weather_dataset_from_kaggle()
+        except:
+            print("Failed to get updated dataset, skipping download.")
+
         self._dataset = pl.read_csv("datasets/GlobalWeatherRepository.csv")
 
     def process_data(self):
